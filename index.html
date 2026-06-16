@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlexHaus — Comeback Pass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #D85A30;
+      --coral-dark: #993C1D;
+      --coral-light: #FAECE7;
+      --coral-text: #993C1D;
+      --green-bg: #EAF3DE;
+      --green-border: #639922;
+      --green-dark: #27500A;
+      --green-mid: #3B6D11;
+      --text-primary: #1a1a18;
+      --text-secondary: #5f5e5a;
+      --text-tertiary: #888780;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f4f0;
+      --border-light: rgba(0,0,0,0.12);
+      --border-mid: rgba(0,0,0,0.22);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --coral: #e87050;
+        --coral-dark: #f0956e;
+        --coral-light: #3a1a0c;
+        --coral-text: #f0956e;
+        --green-bg: #172804;
+        --green-border: #3B6D11;
+        --green-dark: #c0dd97;
+        --green-mid: #97c459;
+        --text-primary: #f0ede6;
+        --text-secondary: #b4b2a9;
+        --text-tertiary: #888780;
+        --bg-primary: #1e1d1b;
+        --bg-secondary: #2a2926;
+        --border-light: rgba(255,255,255,0.10);
+        --border-mid: rgba(255,255,255,0.18);
+      }
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.5rem 3rem;
+    }
+
+    /* Hero */
+    .fh-hero {
+      padding-bottom: 2rem;
+      border-bottom: 0.5px solid var(--border-light);
+      margin-bottom: 2rem;
+    }
+
+    .fh-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .fh-headline {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 42px;
+      line-height: 1.1;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .fh-headline em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .fh-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    /* Section label */
+    .fh-section-label {
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Section spacing */
+    section {
+      padding-bottom: 2rem;
+      border-bottom: 0.5px solid var(--border-light);
+      margin-bottom: 2rem;
+    }
+
+    section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    /* Stats */
+    .fh-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .fh-stats { grid-template-columns: 1fr; }
+    }
+
+    .fh-stat {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .fh-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--coral);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .fh-stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .fh-insight {
+      font-size: 14px;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border-left: 2px solid var(--coral);
+      padding: 0.75rem 1rem;
+      line-height: 1.6;
+    }
+
+    /* Pillars */
+    .fh-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .fh-pillars { grid-template-columns: 1fr; }
+    }
+
+    .fh-pillar {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+    }
+
+    .fh-pillar-icon {
+      font-size: 20px;
+      color: var(--coral);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .fh-pillar h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .fh-pillar p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Offer card */
+    .fh-offer-card {
+      background: var(--bg-primary);
+      border: 2px solid var(--coral);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .fh-offer-badge {
+      display: inline-block;
+      background: var(--coral-light);
+      color: var(--coral-text);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .fh-offer-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .fh-offer-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .fh-perks {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .fh-perks { grid-template-columns: 1fr; }
+    }
+
+    .fh-perks li {
+      font-size: 13px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .fh-perks li i {
+      color: var(--coral);
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fh-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .fh-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .fh-price-was {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+    }
+
+    .fh-price-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Form */
+    .fh-form-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .fh-form-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .fh-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fh-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .fh-row { grid-template-columns: 1fr; }
+    }
+
+    .fh-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fh-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .fh-field input,
+    .fh-field select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .fh-field input:focus,
+    .fh-field select:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 2px rgba(216,90,48,0.15);
+    }
+
+    .fh-class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .fh-class-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .fh-class-btn {
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      background: var(--bg-primary);
+      cursor: pointer;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .fh-class-btn:hover {
+      border-color: var(--coral);
+    }
+
+    .fh-class-btn.selected {
+      border-color: var(--coral);
+      background: var(--coral-light);
+      color: var(--coral-text);
+      font-weight: 500;
+    }
+
+    .fh-class-btn .slot-time {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .fh-class-btn.selected .slot-time {
+      color: var(--coral-text);
+      opacity: 0.8;
+    }
+
+    .fh-submit {
+      background: var(--coral);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .fh-submit:hover { background: var(--coral-dark); }
+    .fh-submit:active { transform: scale(0.99); }
+
+    .fh-fine-print {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Success */
+    .fh-success {
+      display: none;
+      background: var(--green-bg);
+      border: 0.5px solid var(--green-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .fh-success i {
+      font-size: 32px;
+      color: var(--green-mid);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .fh-success h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .fh-success p {
+      font-size: 14px;
+      color: var(--green-mid);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <section class="fh-hero">
+      <p class="fh-eyebrow">FlexHaus &mdash; Member Retention Plan</p>
+      <h1 class="fh-headline">You came once.<br><em>Come back stronger.</em></h1>
+      <p class="fh-sub">We know the first class is the hardest. That&rsquo;s why we built a 30-day comeback track &mdash; structured, personal, and half the price &mdash; to turn one visit into a real habit.</p>
+    </section>
+
+    <section>
+      <p class="fh-section-label">Churn diagnosis</p>
+      <div class="fh-stats">
+        <div class="fh-stat">
+          <p class="fh-stat-num">67%</p>
+          <p class="fh-stat-label">of new members never book a second class</p>
+        </div>
+        <div class="fh-stat">
+          <p class="fh-stat-num">21 days</p>
+          <p class="fh-stat-label">median gap before a member goes cold</p>
+        </div>
+        <div class="fh-stat">
+          <p class="fh-stat-num">Week 1</p>
+          <p class="fh-stat-label">is the critical window &mdash; habit or ghost</p>
+        </div>
+      </div>
+      <p class="fh-insight">
+        <strong>At-risk segment:</strong> New members who attended exactly one class and have not rebooked within 7 days. They left interested &mdash; not dissatisfied. The barrier is inertia, not experience.
+      </p>
+    </section>
+
+    <section>
+      <p class="fh-section-label">Retention concept &mdash; the Comeback Track</p>
+      <div class="fh-pillars">
+        <div class="fh-pillar">
+          <i class="ti ti-route fh-pillar-icon" aria-hidden="true"></i>
+          <h3>Structured 30 days</h3>
+          <p>A curated sequence of 4 classes &mdash; matched to the style they first tried &mdash; removes the paralysis of choice.</p>
+        </div>
+        <div class="fh-pillar">
+          <i class="ti ti-user-check fh-pillar-icon" aria-hidden="true"></i>
+          <h3>Named check-in</h3>
+          <p>A staff member texts after class 2. Not a bot. Recognition is the cheapest retention lever there is.</p>
+        </div>
+        <div class="fh-pillar">
+          <i class="ti ti-lock-open fh-pillar-icon" aria-hidden="true"></i>
+          <h3>Half-price unlock</h3>
+          <p>30-day pass at 50% off &mdash; no strings. Complete all 4 classes and the next month renews at full price automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="fh-section-label">The offer</p>
+      <div class="fh-offer-card">
+        <span class="fh-offer-badge">Win-back offer &mdash; 30 days only</span>
+        <h2 class="fh-offer-title">The Comeback Pass</h2>
+        <p class="fh-offer-desc">Everything you need to go from one class to a real routine. Unlimited access, a class sequence we pick for you, and one human check-in &mdash; because accountability is the thing most gym apps can&rsquo;t do.</p>
+        <ul class="fh-perks">
+          <li><i class="ti ti-check" aria-hidden="true"></i>Unlimited classes for 30 days</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Your personalised 4-class sequence</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Personal check-in call at class 2</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Guest pass for a friend</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Nutrition starter guide</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Priority booking on peak slots</li>
+        </ul>
+        <div class="fh-price-row">
+          <span class="fh-price">&pound;29</span>
+          <span class="fh-price-was">&pound;59</span>
+          <span class="fh-price-note">for 30 days &middot; cancel anytime</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="fh-section-label">Book your comeback</p>
+      <h2 class="fh-form-title">Reserve your spot now</h2>
+      <p class="fh-form-desc">Pick your first class below. We&rsquo;ll send your full 4-class sequence within 24 hours.</p>
+
+      <div class="fh-form" id="signupForm">
+        <div class="fh-row">
+          <div class="fh-field">
+            <label class="fh-label" for="fname">First name</label>
+            <input type="text" id="fname" placeholder="Jordan" autocomplete="given-name" />
+          </div>
+          <div class="fh-field">
+            <label class="fh-label" for="email">Email</label>
+            <input type="email" id="email" placeholder="you@email.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="fh-field">
+          <label class="fh-label" for="classtype">What did you try last time?</label>
+          <select id="classtype">
+            <option value="">Choose a class type&hellip;</option>
+            <option>HIIT</option>
+            <option>Yoga</option>
+            <option>Spin</option>
+            <option>Pilates</option>
+            <option>Strength</option>
+            <option>Boxing</option>
+          </select>
+        </div>
+
+        <div class="fh-field">
+          <label class="fh-label">Choose your first comeback slot</label>
+          <div class="fh-class-grid" id="slotGrid">
+            <button class="fh-class-btn" data-slot="Mon 6:30am">Mon morning<span class="slot-time">6:30 am</span></button>
+            <button class="fh-class-btn" data-slot="Mon 6:00pm">Mon evening<span class="slot-time">6:00 pm</span></button>
+            <button class="fh-class-btn" data-slot="Wed 7:00am">Wed morning<span class="slot-time">7:00 am</span></button>
+            <button class="fh-class-btn" data-slot="Wed 12:30pm">Wed lunch<span class="slot-time">12:30 pm</span></button>
+            <button class="fh-class-btn" data-slot="Sat 9:00am">Sat morning<span class="slot-time">9:00 am</span></button>
+            <button class="fh-class-btn" data-slot="Sun 10:00am">Sun morning<span class="slot-time">10:00 am</span></button>
+          </div>
+        </div>
+
+        <button class="fh-submit" id="submitBtn" onclick="handleSubmit()">
+          Claim my Comeback Pass &mdash; &pound;29 <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </button>
+        <p class="fh-fine-print">No commitment after 30 days. Your card is charged once, today. Cancel any time before then for a full refund.</p>
+      </div>
+
+      <div class="fh-success" id="successMsg">
+        <i class="ti ti-circle-check" aria-hidden="true"></i>
+        <h3>You&rsquo;re booked in.</h3>
+        <p>Check your inbox &mdash; your 4-class sequence and confirmation are on their way. See you on the floor.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    var selectedSlot = null;
+
+    document.querySelectorAll('.fh-class-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.fh-class-btn').forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        selectedSlot = btn.dataset.slot;
+      });
+    });
+
+    function handleSubmit() {
+      var name = document.getElementById('fname').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var cls = document.getElementById('classtype').value;
+      var btn = document.getElementById('submitBtn');
+
+      if (!name || !email || !cls || !selectedSlot) {
+        btn.textContent = 'Fill in all fields above \u2191';
+        setTimeout(function() {
+          btn.innerHTML = 'Claim my Comeback Pass &mdash; &pound;29 <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+        }, 2000);
+        return;
+      }
+
+      document.getElementById('signupForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
